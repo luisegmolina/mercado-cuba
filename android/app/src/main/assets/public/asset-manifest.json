@@ -1,0 +1,26 @@
+{
+  "files": {
+    "main.css": "/static/css/main.b762e2e9.css",
+    "main.js": "/static/js/main.31ad88df.js",
+    "static/js/551.3c63825c.chunk.js": "/static/js/551.3c63825c.chunk.js",
+    "static/js/453.cf3bceee.chunk.js": "/static/js/453.cf3bceee.chunk.js",
+    "static/media/inter-latin-ext-wght-normal.woff2": "/static/media/inter-latin-ext-wght-normal.8bff79fbfaa8b8167a0b.woff2",
+    "static/media/inter-latin-wght-normal.woff2": "/static/media/inter-latin-wght-normal.4f2981d82860061bca3e.woff2",
+    "static/media/sora-latin-wght-normal.woff2": "/static/media/sora-latin-wght-normal.7010882fd278e4c9a84e.woff2",
+    "static/media/inter-cyrillic-ext-wght-normal.woff2": "/static/media/inter-cyrillic-ext-wght-normal.b5cdd4765614e027c252.woff2",
+    "static/media/inter-greek-wght-normal.woff2": "/static/media/inter-greek-wght-normal.4f908aee8194b11d9c35.woff2",
+    "static/media/inter-cyrillic-wght-normal.woff2": "/static/media/inter-cyrillic-wght-normal.49594fb515ba00213fc3.woff2",
+    "static/media/sora-latin-ext-wght-normal.woff2": "/static/media/sora-latin-ext-wght-normal.dc9376f9b36afb592591.woff2",
+    "static/media/inter-greek-ext-wght-normal.woff2": "/static/media/inter-greek-ext-wght-normal.f4df85d151e5ee39bc2b.woff2",
+    "static/media/inter-vietnamese-wght-normal.woff2": "/static/media/inter-vietnamese-wght-normal.ab4bb8dcda024fe6eff2.woff2",
+    "index.html": "/index.html",
+    "main.b762e2e9.css.map": "/static/css/main.b762e2e9.css.map",
+    "main.31ad88df.js.map": "/static/js/main.31ad88df.js.map",
+    "551.3c63825c.chunk.js.map": "/static/js/551.3c63825c.chunk.js.map",
+    "453.cf3bceee.chunk.js.map": "/static/js/453.cf3bceee.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b762e2e9.css",
+    "static/js/main.31ad88df.js"
+  ]
+}
