@@ -1,186 +1,97 @@
-/* Fuentes autoalojadas vía Fontsource (antes Google Fonts): en Cuba la
-   CDN de Google a veces no responde y la web quedaba con la fuente del
-   sistema. Variables: un solo woff2 por familia cubre todos los pesos;
-   el navegador descarga solo el subconjunto latino. */
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/sora/wght.css";
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-/* Animaciones usadas en App.js y Marketplace.js */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  --color-marine-50: #f0f9ff;
+  --color-marine-100: #e0f2fe;
+  --color-marine-200: #bae6fd;
+  --color-marine-600: #0284c7;
+  --color-marine-700: #0369a1;
+  --color-marine-800: #075985;
+  --color-marine-900: #0c4a6e;
+  --color-marine-950: #082f49;
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes bounce-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 }
 
-@keyframes zoom-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out both;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.4s ease-out both;
-}
-
-.animate-bounce-in {
-  animation: bounce-in 0.35s ease-out both;
-}
-
-.animate-zoom-in {
-  animation: zoom-in 0.25s ease-out both;
-}
-
-/* Tipografía y fondo fresco */
-html {
-  scroll-behavior: smooth;
-}
-
-::selection {
-  background: #0891b2;
-  color: #fff;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: #bae6fd;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* Texto con gradiente (cielo → turquesa → sol, acentos cubanos) */
-.text-gradient-cuba {
-  background: linear-gradient(90deg, #7dd3fc 0%, #5eead4 50%, #fde68a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: float-y 5s ease-in-out infinite;
-}
-
-@keyframes gradient-pan {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient-x {
-  background-size: 200% auto;
-  animation: gradient-pan 6s ease infinite;
-}
-
-/* Tarjeta de cristal sobre fondo claro */
-.glass {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-}
-
-/* Tu código de body y demás puede seguir debajo */
-body {
-  margin: 0;
-  background-color: #f2fbfc;
-  color: #1e293b;
-  font-family:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family:
-    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
-}
-
-/* Ticker de tasas (tipo noticias de TV): el contenido entra por la
-   derecha y sale por la izquierda, en bucle sin salto. El track lleva
-   el contenido dos veces y se desplaza -50%; al pasar el mouse o tocar
-   se pausa para poder leer. */
+/* Exchange rate horizontal ticker with hover pause and reduced-motion respect */
 @keyframes ticker-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .rates-ticker-track {
-  animation: ticker-scroll 35s linear infinite;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ticker-scroll 42s linear infinite;
 }
 
-.rates-ticker:hover .rates-ticker-track {
+.rates-ticker:hover .rates-ticker-track,
+.rates-ticker:focus-within .rates-ticker-track {
   animation-play-state: paused;
 }
 
+/* Compositor-only micro-animations (<= 200ms) */
+@keyframes mc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mc-scale-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-mc-fade {
+  animation: mc-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mc-scale {
+  animation: mc-scale-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rates-ticker-track {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+  .rates-ticker-track,
+  .animate-mc-fade,
+  .animate-mc-scale {
+    animation: none !important;
   }
 }

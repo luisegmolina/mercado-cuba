@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: mercado-cuba
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ELTOQUE_API_KEY
+        sync: false
+      - key: ELTOQUE_ORIGIN
+        value: https://mercado-cuba.onrender.com
+      - key: APP_URL
+        value: https://mercado-cuba.onrender.com
+      - key: SUPER_ADMIN_PASS
+        sync: false
+      - key: ADMIN_SUPPORT_WHATSAPP
+        sync: false
